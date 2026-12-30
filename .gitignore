@@ -1,0 +1,12 @@
+# Proprietary installer / extracted binaries
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# OS files
+.DS_Store

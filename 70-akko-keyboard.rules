@@ -1,0 +1,9 @@
+# Grant logged-in desktop users access to Akko / Royuan keyboards (VID 0x3151)
+# Named 70-* so it runs BEFORE 73-seat-late.rules, which applies TAG+="uaccess".
+# Install:
+#   sudo rm -f /etc/udev/rules.d/99-akko-keyboard.rules
+#   sudo cp 70-akko-keyboard.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=hidraw
+
+KERNEL=="hidraw*", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="4010", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="4010", MODE="0660", TAG+="uaccess"
